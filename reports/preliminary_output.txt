@@ -1,0 +1,273 @@
+
+== data
+   stops    runs  stops_in_region  region_stations
+16476178 1263354         11280964              602
+
+== RQ1 drive increment, segments ARRIVING at ...
+                          grp       n  mean_inc  median_inc  share_grow  share_shrink  share_ge3  mean_planned_min
+Knoten (Halle/Erfurt/Leipzig)  365781      0.16         0.0       0.281         0.389      0.095              18.7
+                       andere 9701158     -0.13         0.0       0.105         0.270      0.012               4.5
+
+== RQ1 dwell increment AT ...
+                          grp       n  mean_inc  median_inc  share_grow  share_shrink  share_ge3  mean_planned_min
+Knoten (Halle/Erfurt/Leipzig)  180001      0.56         0.0       0.387         0.282      0.119               5.3
+                       andere 9173294      0.27         0.0       0.302         0.110      0.015               0.7
+
+== RQ1 drive increment by planned drive time (min)
+ planned_min       n  mean_inc  share_grow
+           0     316      0.81       0.851
+           1  540804      0.06       0.109
+           2 1949987     -0.19       0.072
+           3 2187239     -0.18       0.080
+           4 1720305     -0.19       0.095
+           5 1218056     -0.11       0.118
+           6  799269     -0.06       0.143
+           7  474321     -0.11       0.134
+           8  259980      0.10       0.224
+           9  200375     -0.13       0.147
+          10  716218      0.10       0.241
+
+== RQ1 drive increment, Knoten vs andere at equal planned drive time
+planned_min                           grp       n  mean_inc  share_ge3
+        1-3 Knoten (Halle/Erfurt/Leipzig)   25694      0.14      0.012
+        1-3                        andere 4652336     -0.16      0.003
+      11-20 Knoten (Halle/Erfurt/Leipzig)   68025      0.08      0.106
+      11-20                        andere  345433     -0.00      0.061
+        4-6 Knoten (Halle/Erfurt/Leipzig)  109594      0.05      0.038
+        4-6                        andere 3628036     -0.14      0.011
+       7-10 Knoten (Halle/Erfurt/Leipzig)   56762      0.20      0.077
+       7-10                        andere  987042     -0.06      0.030
+        >20 Knoten (Halle/Erfurt/Leipzig)  105697      0.31      0.178
+        >20                        andere   87935      0.36      0.160
+
+== RQ1 dwell increment, Knoten vs andere at equal planned dwell
+planned_min                           grp       n  mean_inc  share_ge3
+        2-3 Knoten (Halle/Erfurt/Leipzig)   98763      1.07      0.114
+        2-3                        andere  492330     -0.03      0.040
+       4-10 Knoten (Halle/Erfurt/Leipzig)   70547      0.15      0.112
+       4-10                        andere  280643     -0.40      0.067
+        <=1 Knoten (Halle/Erfurt/Leipzig)    2654     -2.28      0.204
+        <=1                        andere 8363985      0.31      0.011
+        >10 Knoten (Halle/Erfurt/Leipzig)    8036     -1.14      0.212
+        >10                        andere   36336     -0.83      0.108
+
+== RQ1 top 12 stations by drive+dwell increment (>= 3000 stops)
+        station_name  drive_n  drive_inc  dwell_inc  total_inc
+       Bad Salzungen    12960       1.48       0.02       1.50
+          Erfurt Hbf   124003       0.38       0.81       1.19
+             Selbitz    11552       0.08       1.01       1.09
+           Göttingen    83494       0.47       0.51       0.98
+Bad Sooden-Allendorf     6025       0.10       0.80       0.90
+              Ponitz     5298      -0.19       1.07       0.88
+       Hohenebra Ort     6263       0.43       0.43       0.86
+        Crimmitschau    13464       0.56       0.30       0.86
+           Balgstädt    10505      -0.08       0.88       0.80
+             Hof Hbf    54727       0.29       0.51       0.80
+        Berga-Kelbra     7687      -0.32       1.08       0.76
+              Peißen     8078       0.35       0.40       0.75
+
+== RQ2 top 15 stations by late rate
+             name  stops  late_rate  mean_relpos
+Mühlhausen (Thür)  19553      0.306         0.50
+        Göttingen 122541      0.276         0.50
+        Birkungen   5473      0.270         0.50
+            Roßla   7805      0.270         0.50
+       Dachrieden   6012      0.266         0.50
+            Gotha  37375      0.265         0.49
+     Silberhausen  12356      0.264         0.49
+     Crimmitschau  13489      0.261         0.50
+    Großengottern  12018      0.256         0.49
+           Ammern   5488      0.251         0.50
+        Leubingen  11849      0.251         0.51
+       Griefstedt  10835      0.249         0.51
+        Bennungen   4601      0.244         0.52
+       Heldrungen  11853      0.243         0.50
+     Berga-Kelbra   8594      0.243         0.50
+
+== RQ2 bottom 5
+                 name  stops  late_rate  mean_relpos
+ Lichtenstein (Sachs)   5655      0.009          0.5
+Bad Rodach (b Coburg)  12177      0.012          0.5
+          Helmbrechts  10507      0.012          0.5
+        Wüstenselbitz  10507      0.013          0.5
+           Großwalbur  12197      0.013          0.5
+
+== RQ2 overall late rate in region
+   stops  late_rate
+10970620     0.1134
+
+== RQ2 stations / Spearman: late rate vs mean relpos | vs mean increment
+ stations  spearman_late_relpos  spearman_late_inc
+      585                  -0.0               0.24
+
+== RQ2 overlap: top 20 by late rate vs top 20 by increment
+ overlap
+       5
+
+== RQ2 check: late rate and share of exactly 0 delay by train type (top 14 by stops)
+train_type   stops  late_rate  share_zero
+         S 3404577      0.096       0.389
+       ABR 1191288      0.158       0.348
+        RE 1182020      0.169       0.348
+        EB 1151793      0.088       0.500
+        RB 1013900      0.108       0.420
+       STB  880403      0.059       0.557
+       VBG  646571      0.068       0.500
+        ag  438475      0.081       0.528
+       MRB  297530      0.065       0.545
+       CAN  188601      0.146       0.400
+       RSM  171790      0.133       0.510
+       ICE  168382      0.434       0.239
+        IC   52222      0.353       0.308
+        CB   49324      0.031       0.605
+
+== RQ2 check: train types at the 5 lowest-rate stations
+                 name train_type  stops
+Bad Rodach (b Coburg)         ag  12432
+Bad Rodach (b Coburg)        NaN    100
+           Großwalbur         ag  12452
+           Großwalbur        NaN     80
+          Helmbrechts         ag  10700
+          Helmbrechts        NaN    115
+ Lichtenstein (Sachs)         CB   5677
+ Lichtenstein (Sachs)        NaN     27
+        Wüstenselbitz         ag  10700
+        Wüstenselbitz        NaN    112
+
+== RQ2 check: delay distribution at the 5 lowest-rate stations vs all region (non-cancelled)
+              station    stops  share_zero  share_1_5  share_neg  share_late
+           ALL region 10970620       0.426      0.457      0.004       0.113
+Bad Rodach (b Coburg)    12177       0.832      0.156      0.000       0.012
+           Großwalbur    12197       0.791      0.196      0.000       0.013
+          Helmbrechts    10507       0.776      0.205      0.007       0.012
+ Lichtenstein (Sachs)     5655       0.880      0.111      0.000       0.009
+        Wüstenselbitz    10507       0.596      0.392      0.000       0.013
+
+== RQ2 check: train types at the 8 highest-rate stations
+             name train_type  stops
+        Birkungen         RB   5535
+        Birkungen        NaN     16
+     Crimmitschau          S  13254
+     Crimmitschau        MDS    384
+     Crimmitschau        NaN    165
+     Crimmitschau         DZ      2
+       Dachrieden         RB   5577
+       Dachrieden         RE    502
+       Dachrieden        NaN      5
+            Gotha        ABR  14349
+            Gotha         RE   8294
+            Gotha         RB   7211
+            Gotha        ICE   6259
+            Gotha         IC   2108
+            Gotha        NaN    169
+            Gotha         LE    164
+            Gotha         DZ     47
+        Göttingen        ICE  43886
+        Göttingen        CAN  23828
+        Göttingen         RB  20818
+        Göttingen         RE  15273
+        Göttingen        NWB   9821
+        Göttingen         ME   9545
+        Göttingen         NJ   2216
+        Göttingen        ECE   1307
+        Göttingen        NaN    749
+        Göttingen         IC    710
+        Göttingen         DZ      9
+        Göttingen        UEX      5
+        Göttingen        BNV      1
+Mühlhausen (Thür)         RE  12808
+Mühlhausen (Thür)         RB   6998
+Mühlhausen (Thür)        NaN     72
+Mühlhausen (Thür)         DZ      1
+            Roßla        ABR   6420
+            Roßla         RE   1274
+            Roßla         RB    216
+            Roßla        NaN    150
+     Silberhausen         RE   6930
+     Silberhausen         RB   5565
+     Silberhausen        NaN    140
+
+== RQ3 Wochenende vs Werktag
+       grp       verkehr       n  bad_rate
+   Werktag          Fern  181621    0.4763
+Wochenende          Fern   68200    0.4039
+   Werktag Regional/Rest 8093861    0.1314
+Wochenende Regional/Rest 2850201    0.1018
+
+== RQ3 Wochenende vs Werktag (all traffic)
+       grp       n  bad_rate
+   Werktag 8275482    0.1390
+Wochenende 2918401    0.1088
+
+== RQ3 tagsüber (6-18) vs abends/nachts
+          grp       verkehr       n  bad_rate
+abends/nachts          Fern   86910    0.5118
+     tagsüber          Fern  162911    0.4270
+abends/nachts Regional/Rest 3731809    0.1246
+     tagsüber Regional/Rest 7212253    0.1232
+
+== RQ3 tagsüber (6-18) vs abends/nachts (all traffic)
+          grp       n  bad_rate
+abends/nachts 3818719    0.1334
+     tagsüber 7375164    0.1299
+
+== RQ3 Winter (Dez-Feb) vs Sommer (Jun-Aug)
+   grp       verkehr       n  bad_rate
+Sommer          Fern   61642    0.5426
+Winter          Fern   63609    0.4413
+Sommer Regional/Rest 2684599    0.1474
+Winter Regional/Rest 2824974    0.1241
+
+== RQ3 Winter (Dez-Feb) vs Sommer (Jun-Aug) (all traffic)
+   grp       n  bad_rate
+Sommer 2746241    0.1563
+Winter 2888583    0.1311
+
+== RQ3 composition: weekend vs weekday
+ weekend  share_fern  share_sbahn       n
+   False       0.022        0.306 8275482
+    True       0.023        0.330 2918401
+
+== RQ3 by hour (all, weekday/weekend)
+ h  werktag  wochenende
+ 0   0.1564      0.1368
+ 1   0.1551      0.1086
+ 2   0.2248      0.0835
+ 3   0.0961      0.0884
+ 4   0.0627      0.0625
+ 5   0.0799      0.0670
+ 6   0.1036      0.0712
+ 7   0.1316      0.0741
+ 8   0.1389      0.0773
+ 9   0.1300      0.0828
+10   0.1303      0.0942
+11   0.1282      0.0983
+12   0.1282      0.0996
+13   0.1354      0.1019
+14   0.1507      0.1148
+15   0.1611      0.1144
+16   0.1717      0.1253
+17   0.1712      0.1357
+18   0.1661      0.1388
+19   0.1476      0.1305
+20   0.1431      0.1302
+21   0.1454      0.1290
+22   0.1534      0.1381
+23   0.1563      0.1372
+
+== RQ3 by month
+     ym  bad_rate       n
+2025-11    0.1417  892390
+2025-12    0.1178 1003819
+2026-01    0.1628 1000305
+2026-02    0.1104  884459
+2026-03    0.1154  977245
+2026-04    0.1062  924284
+2026-05    0.1188  965004
+2026-06    0.1836  934166
+2026-07    0.1530  892025
+2026-08    0.1318  920050
+2026-09    0.1155  904207
+2026-10    0.1150  895926
+
+figures written to reports/figures
