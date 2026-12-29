@@ -1,0 +1,55 @@
+sections: 2090261, ending at a hub: 94625 (4.5 %)
+
+== raw comparison (not controlled for planned time)
+      n_hub     n_other  mean_hub  mean_other   diff  ge3_hub_%  ge3_other_%  cles     p
+0 94625.000 1995636.000    -0.166      -0.073 -0.093      2.347        0.835 0.454 1.000
+
+== planned driving time: hub sections are longer, so the raw comparison is biased
+            count  mean   std  min  25%  50%  75%     max
+to_hub                                                   
+False   1995636.0  4.37  3.73  1.0  3.0  4.0  5.0  1405.0
+True      94625.0  5.73  3.08  1.0  3.0  6.0  7.0    32.0
+
+== H1 within classes of equal planned driving time (minutes)
+      cles   diff  ge3_hub_%  ge3_other_%  mean_hub  mean_other     n_hub    n_other        p
+1      NaN    NaN        NaN          NaN       NaN         NaN    20.000  33845.000      NaN
+2    0.418 -0.159      0.533        0.271    -0.163      -0.004 16870.000 337114.000    1.000
+3    0.512  0.014      0.117        0.196    -0.100      -0.115 13659.000 397029.000 1.61e-10
+4-5  0.535  0.136      1.927        0.483     0.003      -0.133 15310.000 789629.000 1.78e-75
+6-8  0.439 -0.131      2.930        2.302    -0.127       0.003 32940.000 358770.000    1.000
+9-13 0.365 -0.493      4.922        3.184    -0.576      -0.084 13531.000  64036.000    1.000
+14+  0.509  0.049      8.235        5.472     0.146       0.097  2295.000  15204.000    0.069
+
+standardised mean difference (hub - other, weighted by hub class shares): -0.119 min
+standardised difference of the share with increase >= 3 min: 0.80 percentage points
+
+== robustness: per operator (within classes: only classes with enough sections)
+EB: hub sections 60180, standardised diff -0.131 min, share>=3: 0.98 pp, classes tested 6
+STB: hub sections 34445, standardised diff -0.088 min, share>=3: 0.73 pp, classes tested 5
+
+== robustness: per hub (hub station vs all non-hub sections of the same class, standardised)
+Arnstadt Hbf: sections 33491, standardised diff -0.068 min, share>=3: -0.32 pp, classes tested 5
+Erfurt Hbf: sections 19997, standardised diff 0.154 min, share>=3: 3.72 pp, classes tested 4
+Gera Hbf: sections 20318, standardised diff -0.335 min, share>=3: 0.12 pp, classes tested 5
+Leipzig Hbf: sections 7181, standardised diff -1.106 min, share>=3: -0.54 pp, classes tested 2
+Saalfeld (Saale): sections 13638, standardised diff 0.200 min, share>=3: 0.99 pp, classes tested 4
+
+== explorative: both tails, standardised over the planned-time classes (hub vs other)
+increase >= 3 min        hub  2.35 %  other  1.54 %  diff +0.80 pp
+decrease >= 3 min        hub  1.57 %  other  0.75 %  diff +0.82 pp
+delay shrinks (< 0)      hub 30.32 %  other 20.41 %  diff +9.91 pp
+delay grows (> 0)        hub 11.90 %  other 12.71 %  diff -0.81 pp
+unchanged (= 0)          hub 57.78 %  other 66.88 %  diff -9.10 pp
+arrives >= 6 min late    hub 12.08 %  other  7.42 %  diff +4.65 pp
+
+== explorative: by delay at the start stop (catching up needs a delay to catch up)
+                       n  mean   up3  down3
+incoming to_hub                            
+<=0      False   1019766  0.13  0.99   0.09
+         True      36491  0.13  2.02   0.27
+1-2      False    596618 -0.31  0.51   0.12
+         True      30966 -0.28  2.14   0.25
+3-5      False    202259 -0.31  0.66   0.99
+         True      15503 -0.46  2.35   4.28
+6+       False    143148 -0.27  1.49   1.43
+         True      11645 -0.42  3.90   5.56
