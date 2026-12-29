@@ -1,0 +1,102 @@
+stops: 2295487, late or canceled: 7.69 %
+
+== H3a weekday: True vs False
+True: 5.89 % of 548959 stops | False: 8.26 % of 1746528 stops
+crude difference -2.37 pp, chi2 = 3293, p = 0, phi = 0.038
+standardised within operator x hour (46 strata): -2.55 pp  -> opposite direction
+  EB: 6.89 % vs 9.27 % (-2.37 pp)
+  STB: 4.38 % vs 6.63 % (-2.24 pp)
+
+== H3b time of day: Tag 6-18 vs Abend/Nacht 18-6
+Tag 6-18: 7.63 % of 1540108 stops | Abend/Nacht 18-6: 7.83 % of 755379 stops
+crude difference -0.20 pp, chi2 = 29, p = 8e-08, phi = 0.004
+standardised within operator x weekend (4 strata): -0.23 pp  -> not supported (< 1 pp)
+  EB: 8.76 % vs 8.61 % (+0.14 pp)
+  STB: 5.79 % vs 6.63 % (-0.84 pp)
+
+== H3c season: Winter vs Sommer
+Winter: 8.08 % of 569344 stops | Sommer: 8.31 % of 630018 stops
+crude difference -0.23 pp, chi2 = 21, p = 4e-06, phi = 0.004
+standardised within operator x hour (46 strata): -0.25 pp  -> not supported (< 1 pp)
+  EB: 9.56 % vs 9.44 % (+0.11 pp)
+  STB: 5.70 % vs 6.54 % (-0.85 pp)
+
+
+######## with train density (stops per station and hour) as additional stratum ########
+
+rate by density class and weekend (and number of stops):
+      Werktag %  Wochenende %  n Werktag  n Wochenende
+dens                                                  
+1          8.15          5.76   266731.0      146524.0
+2          6.63          4.49   853718.0      249074.0
+3         11.65         10.00   212772.0       73848.0
+4-5       10.00          6.47   311256.0       69137.0
+6-8        9.84          8.20    99948.0       10376.0
+9+         8.80           NaN     2103.0           NaN
+
+mean density per stop: weekday 2.65, weekend 2.25
+rate by density (all): 1: 7.30 %, 2: 6.15 %, 3: 11.22 %, 4-5: 9.36 %, 6-8: 9.69 %, 9+: 8.80 %
+
+== H3a weekday, density controlled: True vs False
+True: 5.89 % of 548959 stops | False: 8.26 % of 1746528 stops
+crude difference -2.37 pp, chi2 = 3293, p = 0, phi = 0.038
+standardised within operator x hour x dens (191 strata): -2.67 pp  -> opposite direction
+  EB: 6.89 % vs 9.27 % (-2.37 pp)
+  STB: 4.38 % vs 6.63 % (-2.24 pp)
+
+== H3b time of day, density controlled: Tag 6-18 vs Abend/Nacht 18-6
+Tag 6-18: 7.63 % of 1540108 stops | Abend/Nacht 18-6: 7.83 % of 755379 stops
+crude difference -0.20 pp, chi2 = 29, p = 8e-08, phi = 0.004
+standardised within operator x weekend x dens (20 strata): -0.32 pp  -> not supported (< 1 pp)
+  EB: 8.76 % vs 8.61 % (+0.14 pp)
+  STB: 5.79 % vs 6.63 % (-0.84 pp)
+
+== H3c season, density controlled: Winter vs Sommer
+Winter: 8.08 % of 569344 stops | Sommer: 8.31 % of 630018 stops
+crude difference -0.23 pp, chi2 = 21, p = 4e-06, phi = 0.004
+standardised within operator x hour x dens (208 strata): -0.24 pp  -> not supported (< 1 pp)
+  EB: 9.56 % vs 9.44 % (+0.11 pp)
+  STB: 5.70 % vs 6.54 % (-0.85 pp)
+
+== rate by month (late or canceled, %)
+         pct   stops
+month               
+1       9.27  231565
+2       6.74  207682
+3       6.53  225833
+4       5.43  215383
+5       7.51  221652
+6      10.74  215689
+7       7.31  194613
+8       6.81  219716
+9       6.25  223961
+10     10.09  209296
+12      8.09  130097
+
+== rate by hour of day, weekdays vs weekend (%)
+      Werktag  Wochenende
+hour                     
+0       13.72       11.24
+1       15.70       17.70
+2        1.41        5.41
+3        2.96        6.01
+4        4.09        4.54
+5        5.56        2.29
+6        7.15        3.55
+7        8.94        3.57
+8        9.65        3.67
+9        8.31        4.35
+10       6.87        4.79
+11       6.66        5.21
+12       6.35        4.27
+13       6.87        4.82
+14       8.79        5.93
+15       9.89        6.63
+16      10.59        5.96
+17      10.32        7.47
+18       9.15        6.85
+19       8.82        7.30
+20       7.59        7.11
+21       7.98        7.66
+22       8.59        7.52
+23       8.99        8.95
