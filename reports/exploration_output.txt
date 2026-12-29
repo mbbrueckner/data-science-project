@@ -1,0 +1,121 @@
+
+== overview per operator
+operator   stops   runs  lines  stations  first_day   last_day
+      EB 1411497 114277     18       210 2025-12-14 2026-10-31
+     STB  886051  70641      7        80 2025-12-14 2026-10-31
+
+== lines
+operator line  stops  runs  stations  mean_stops_per_run
+      EB RB22 189323 10538        28                20.9
+      EB RB50 187434 14697        21                16.5
+      EB RB23 143986 11577        14                13.1
+      EB RB26 143200 11471        17                12.8
+      EB RB40 139783 11532        20                13.4
+      EB RB21 134731 12504        18                12.1
+      EB RB13 125804  6417        28                22.0
+      EB RE12  92504  5423        29                18.9
+      EB RB76  86502 10053        12                 8.8
+      EB RB28  69173  7825        10                 9.3
+      EB RB32  58301  6293        11                10.1
+      EB RB27  38134  6343        11                 7.0
+      EB RE21   1705   259        10                 6.8
+      EB RE13    559    26        23                22.2
+      EB RB41    318    26        41                17.0
+      EB RB44     19     3        13                 7.6
+      EB RB46     11     1        11                11.0
+      EB RB43     10     2        10                 5.0
+     STB RB41 407615 24225        42                24.4
+     STB RB46 171702 12648        14                13.8
+     STB RB43 109467  9258        13                12.0
+     STB RB44  95630  8705        19                13.3
+     STB RB48  62726 10457         6                 6.0
+     STB RE50  28180  3583        15                 8.8
+     STB RE45  10731  1765         7                 6.1
+
+== stops per month (December only starts on the 14th)
+     ym  stops  runs
+2025-12 130097  9849
+2026-01 231795 17804
+2026-02 208169 16316
+2026-03 225867 18019
+2026-04 215507 16940
+2026-05 221652 17740
+2026-06 215689 16242
+2026-07 195637 16775
+2026-08 219755 17932
+2026-09 224017 18726
+2026-10 209363 18633
+
+== empty hours per month (hours 5-23 without any stop; the author reports missing hours in the source data)
+     ym  empty_hours  n_hours
+2025-12            0      342
+2026-01            0      589
+2026-02            5      532
+2026-03            5      589
+2026-04            7      570
+2026-05            0      589
+2026-06            0      570
+2026-07           17      589
+2026-08            3      589
+2026-09            0      570
+2026-10            0      589
+
+== quality of the delay columns
+  stops  canceled  arr_delay_missing  dep_delay_missing  replacement  pct_canceled  pct_late
+2297548     16755                  1                  1          413          0.73      7.12
+
+== delay distribution (departure delay, minutes)
+ min  p01  median  p90  p99  max  share_early  share_zero
+ -14  0.0     0.0  4.0 18.0  299        0.004       0.512
+
+== late or canceled stops per operator (RQ3 quota: >= 6 min or canceled)
+operator   stops  pct_late_or_canceled
+      EB 1411497                  8.71
+     STB  886051                  6.06
+
+== per month: late-or-canceled quota and stops in suspect hours (source gaps, see build_features.py)
+     ym  stops  stops_suspect  pct_late_or_canceled  pct_without_suspect
+2025-12 130097              0                  8.09                 8.09
+2026-01 231795            230                  9.26                 9.27
+2026-02 208169            487                  6.73                 6.74
+2026-03 225867             33                  6.53                 6.53
+2026-04 215507            124                  5.43                 5.43
+2026-05 221652              0                  7.51                 7.51
+2026-06 215689              0                 10.74                10.74
+2026-07 195637           1024                  7.30                 7.31
+2026-08 219755             39                  6.80                 6.81
+2026-09 224017             56                  6.25                 6.25
+2026-10 209363             67                 10.09                10.09
+
+== replacement trains and replaced originals
+ replacement_runs  replaced_runs  replaced_stops  replaced_stops_canceled  canceled_stops
+               38             34             835                      462           16755
+
+== runs: length and gaps in the stop numbering
+  runs  mean_len  min_len  max_len  runs_with_gaps  pct_gaps
+184918      12.5        1       42            6406      3.46
+
+== sections
+ sections  mean_inc  median_inc  share_grow  share_shrink  share_ge3  mean_planned_min  p99_planned_min
+  2090261    -0.077         0.0       0.107         0.202      0.009               4.4             13.0
+
+== hubs
+    station_name  stops  pct_late_or_canceled
+      Erfurt Hbf  40609                  9.03
+    Arnstadt Hbf  33856                  6.57
+Saalfeld (Saale)  27554                  6.67
+        Gera Hbf  27501                 16.40
+     Leipzig Hbf  14771                 14.53
+
+== stations with most stops
+    station_name  stops
+      Erfurt Hbf  40609
+    Arnstadt Hbf  33856
+   Neudietendorf  33833
+       Meiningen  31203
+Saalfeld (Saale)  27554
+        Gera Hbf  27501
+     Grimmenthal  24863
+           Zeitz  24439
+          Weimar  23719
+      Haarhausen  23693

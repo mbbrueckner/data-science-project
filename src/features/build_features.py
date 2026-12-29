@@ -29,7 +29,7 @@ con.execute(f"""copy (
 # differences of 600+ minutes are invalid. Rows without plan record are dropped, except replacement trains: they have
 # no plan record but real planned times, and a canceled train plus its replacement should not hide a delay.
 con.execute(f"""create table s as
-select run, n, cast(eva as bigint) as eva, station_name, train_type as operator, replace(line_number, ' ', '') as line,
+select run, n, cast(eva as bigint) as eva, station_name, train_type as operator, case when regexp_matches(line_number, '^\\d+$') then 'RB' || line_number else replace(line_number, ' ', '') end as line,
        arrival_planned_time as apt, departure_planned_time as dpt,
        coalesce(departure_planned_time, arrival_planned_time) as planned,
        case when abs(date_diff('minute', arrival_planned_time, arrival_change_time)) < 600
@@ -37,11 +37,27 @@ select run, n, cast(eva as bigint) as eva, station_name, train_type as operator,
        case when abs(date_diff('minute', departure_planned_time, departure_change_time)) < 600
             then date_diff('minute', departure_planned_time, departure_change_time) end as dd,
        coalesce(arrival_is_canceled, false) or coalesce(departure_is_canceled, false) as canceled,
-       coalesce(is_replacement_train, false) as is_replacement
+       coalesce(is_replacement_train, false) as is_replacement, train_number as train_no,
+       replaced_train_type as replaced_type, replaced_train_number as replaced_no
 from '{SRC}/data-*.parquet'
 where (has_plan_record or coalesce(is_replacement_train, false)) and train_type in ('EB', 'STB')""")
+# a canceled train and its replacement are linked by the replaced train number and the day; is_replaced marks the
+# original run, so that its canceled stops are not counted as plain failures without looking at the replacement
+con.execute("""create table runinfo as
+select r.run, exists (select 1 from s x where x.is_replacement and x.replaced_type = r.operator and x.replaced_no = r.train_no
+                      and x.planned::date = r.day) as is_replaced
+from (select run, any_value(operator) as operator, any_value(train_no) as train_no, min(planned)::date as day from s group by run) r""")
+# hours with real-time gaps in the source: the dataset page lists 2026-07-18..25 nights (23-4 h) as missing; plus hours with 10+ stops
+# and not a single delay or cancellation. shortcut: other missing hours (April/May) are not identifiable, check them per month.
+con.execute("""create table gaps as
+select t from (select date_trunc('hour', planned) as t, count(*) as n,
+                      count(*) filter (where coalesce(ad, 0) <> 0 or coalesce(dd, 0) <> 0 or canceled) as nz from s group by 1)
+where n >= 10 and nz = 0
+union select t from (select unnest(generate_series(timestamp '2026-07-18 23:00', timestamp '2026-07-25 04:00', interval 1 hour)) as t)
+where hour(t) not between 5 and 22""")
 con.execute(f"""copy (
     select *,
+        date_trunc('hour', planned) in (select t from gaps) as suspect_hour,
         n - first_n + 1 as pos, last_n - first_n + 1 as run_len,
         case when (n - first_n) * 3 < (last_n - first_n + 1) then 'Anfang'
              when (n - first_n) * 3 < 2 * (last_n - first_n + 1) then 'Mitte' else 'Ende' end as pos_group,
@@ -54,6 +70,7 @@ con.execute(f"""copy (
     from (select *, min(n) over r as first_n, max(n) over r as last_n,
                  lag(n) over o as prev_n, lag(dd) over o as prev_dd, lag(n, 2) over o as prev2_n, lag(dd, 2) over o as prev2_dd
           from s window o as (partition by run order by n), r as (partition by run))
+    join runinfo using (run)
 ) to '{OUT}/stops.parquet' (format parquet, compression zstd)""")
 # a section is only built from two directly consecutive, not canceled stops with known delays
 con.execute(f"""copy (

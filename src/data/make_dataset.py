@@ -21,7 +21,7 @@ OUT = Path("data/interim/ebstb")
 # train_line_ride_id repeats across days; the id minus its trailing station number is the real run key
 LOAD = """
 create or replace temp table m as
-select cast(eva as bigint) as eva, station_name, train_type, line_number, train_line_station_num as n, delay_in_min, time,
+select cast(eva as bigint) as eva, station_name, train_type, line_number, train_number, replaced_train_type, replaced_train_number, train_line_station_num as n, delay_in_min, time,
        arrival_planned_time, arrival_change_time, departure_planned_time, departure_change_time,
        arrival_is_canceled, departure_is_canceled, is_replacement_train, is_additional_stop, has_plan_record,
        hash(regexp_replace(id, '-\\d+$', '')) as run
